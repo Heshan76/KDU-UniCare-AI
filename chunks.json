@@ -1,5 +1,16 @@
 [
   [
+    "Advising",
+    "advising.md §1",
+    "DepartmentAdvisor",
+    "KDU's academic accountability policy identifies a department-level academic advisor role. It also lists academic mentors or guides. The policy does not identify your individual adviser.",
+    "https://kdu.ac.lk/wp-content/uploads/2024/06/POLICY-ON-ACADEMIC-ACCOUNTABILITY.pdf#page=9",
+    [
+      "Does KDU have departmental academic advisers?",
+      "Is there an academic advisor in my department?"
+    ]
+  ],
+  [
     "Adjustment",
     "facilities.md §1",
     "Counselling",
@@ -151,6 +162,17 @@
     [
       "When is the main library open?",
       "Library opening hours on weekends"
+    ]
+  ],
+  [
+    "Mentoring",
+    "mentoring.md §1",
+    "AcademicMentor",
+    "KDU's 2023 mentoring overview describes academic mentors helping students develop study strategies, settle into academic life and find relevant resources.",
+    "https://units.kdu.ac.lk/sustainable-development-goals/contributions-view/2023/reduced-inequalities",
+    [
+      "What help does a KDU academic mentor offer?",
+      "Who can help with academic progress and study strategies?"
     ]
   ]
 ]

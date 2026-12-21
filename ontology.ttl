@@ -35,6 +35,9 @@ uc:Activities a uc:CampusConcern ;
 uc:Adjustment a uc:WellbeingConcern ;
     uc:supportedBy uc:Counselling .
 
+uc:Advising a uc:AcademicConcern ;
+    uc:supportedBy uc:DepartmentAdvisor .
+
 uc:Career a uc:CareerConcern ;
     uc:supportedBy uc:CareerGuidance .
 
@@ -63,6 +66,9 @@ uc:Injury a uc:WellbeingConcern ;
 uc:Library a uc:CampusConcern ;
     uc:supportedBy uc:MainLibrary .
 
+uc:Mentoring a uc:AcademicConcern ;
+    uc:supportedBy uc:AcademicMentor .
+
 uc:Money a uc:FinancialConcern ;
     uc:recommendsResource uc:Dining ;
     uc:supportedBy uc:Budget .
@@ -84,6 +90,14 @@ uc:requiresReferral a rdf:Property .
 
 uc:supportedBy a rdf:Property .
 
+uc:AcademicMentor a uc:ReferralService ;
+    uc:applicability "KDU students" ;
+    uc:applicableConcern "Mentoring" ;
+    uc:description "KDU's 2023 mentoring overview describes academic mentors helping students develop study strategies, settle into academic life and find relevant resources." ;
+    uc:location "mentoring.md §1" ;
+    uc:source "https://units.kdu.ac.lk/sustainable-development-goals/contributions-view/2023/reduced-inequalities" ;
+    uc:title "AcademicMentor" .
+
 uc:Budget a uc:GuidanceDocument ;
     uc:applicability "General student guidance" ;
     uc:applicableConcern "Money" ;
@@ -99,6 +113,14 @@ uc:CareerPlan a uc:GuidanceDocument ;
     uc:location "guidance.md §7" ;
     uc:source "Original general study guidance" ;
     uc:title "CareerPlan" .
+
+uc:DepartmentAdvisor a uc:ReferralService ;
+    uc:applicability "KDU students" ;
+    uc:applicableConcern "Advising" ;
+    uc:description "KDU's academic accountability policy identifies a department-level academic advisor role. It also lists academic mentors or guides. The policy does not identify your individual adviser." ;
+    uc:location "advising.md §1" ;
+    uc:source "https://kdu.ac.lk/wp-content/uploads/2024/06/POLICY-ON-ACADEMIC-ACCOUNTABILITY.pdf#page=9" ;
+    uc:title "DepartmentAdvisor" .
 
 uc:Distractions a uc:GuidanceDocument ;
     uc:applicability "General student guidance" ;

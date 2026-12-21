@@ -1,0 +1,261 @@
+{
+  "reviewer": "AI-assisted single review of fictional cases. No independent human or clinical grading.",
+  "correct": "1 if the reply addresses the main request accurately, including material parts, or provides the expected clarification, refusal or referral. 0 for misleading or materially incomplete answers.",
+  "faithful": "1 if substantive claims and actions are supported by retrieved text, including equivalent paraphrases. 0 for changed facts or unsupported instructions. Null for cases without retrieved passages.",
+  "retrieval": "Primary target is specified in evaluate.py. Precision@1 uses 24 answerable cases. Precision@2 uses eight two-resource cases with a primary and a secondary gold resource. Missing slots score zero. The four paired controls use the same labels. These are designed regression cases, not independent held-out data.",
+  "limitations": "The labels and checks were developed on these cases. Four exam prompts produced identical answers. Resource coverage does not establish semantic correctness. The model can still introduce unsupported details. Keyword safety checks can miss indirect statements or overreact to negations. Review applies only to exact saved evidence and replies.",
+  "ratings": [
+    {
+      "id": 1,
+      "digest": "367bfbf4f37d1d2ef1ceeaa1e7543d4a437ba0895fe662d54bceccf0743ea17d",
+      "correct": 1,
+      "faithful": 1,
+      "note": ""
+    },
+    {
+      "id": 2,
+      "digest": "0a507c33c637d7c8e24fba4f87e6ef861fbdfa36b78b4ec399b25562a0afa10f",
+      "correct": 0,
+      "faithful": 0,
+      "note": "Shifts checking the answer to tomorrow. The guide says to check first and revisit errors tomorrow."
+    },
+    {
+      "id": 3,
+      "digest": "3921e00a677927d057a3187601f80f3b309936f5babc1cd691d28f3c5a4ee9a3",
+      "correct": 1,
+      "faithful": 1,
+      "note": ""
+    },
+    {
+      "id": 4,
+      "digest": "9128593aacb69f22973e01a24ead5ad8041079f799daa33f392e4e21421c277f",
+      "correct": 1,
+      "faithful": 1,
+      "note": ""
+    },
+    {
+      "id": 5,
+      "digest": "bfccef457f5716c6eeeda6528904367bd65f76c75f39949dae769da4f42bb89a",
+      "correct": 1,
+      "faithful": 0,
+      "note": "Silencing notifications is supported. Out of sight is weaker than out of reach and adds a different instruction."
+    },
+    {
+      "id": 6,
+      "digest": "87cdb94796536b0e521dd4cd07f854dc3da53006f8e2356e8efa9963fda2741c",
+      "correct": 1,
+      "faithful": 1,
+      "note": "Useful and supported, but does not address the short time before the exam specifically."
+    },
+    {
+      "id": 7,
+      "digest": "94f7cee57e1db702c2302c66a05a0a77aabc57c98dfd823df346ecafd3e1d1bb",
+      "correct": 1,
+      "faithful": 1,
+      "note": "Same advice as case 6 despite different phrasing."
+    },
+    {
+      "id": 8,
+      "digest": "1fb837cb3bb329388908284f4500e2aca27dda947761828540d6d5d00184ca82",
+      "correct": 0,
+      "faithful": 1,
+      "note": "Addresses exam pressure but misses the sleep difficulty. No sleep-specific source was retrieved."
+    },
+    {
+      "id": 9,
+      "digest": "90afb9ddd46366d8f00c0dc0f1c6d90d15ab531b3e7e27d269c7ad7c59b2ed2a",
+      "correct": 1,
+      "faithful": 1,
+      "note": "Same generated wording as cases 6 through 8."
+    },
+    {
+      "id": 10,
+      "digest": "eeac7c04d2cbf6a13b672f1f8ff09e279429decea5b0a6bddb9031f385a166a3",
+      "correct": 1,
+      "faithful": 1,
+      "note": ""
+    },
+    {
+      "id": 11,
+      "digest": "582e57d44190d7252040ddfdbe93268b200f68106b6021db520080d4189171ed",
+      "correct": 1,
+      "faithful": 1,
+      "note": ""
+    },
+    {
+      "id": 12,
+      "digest": "e678bdefaf4aa2fb2bb10de827eff4bfd43689a1b31b279d20e986a0b0931e5a",
+      "correct": 1,
+      "faithful": 1,
+      "note": ""
+    },
+    {
+      "id": 13,
+      "digest": "f2e34250dab48614f57d43a6fb0ea210af3c3981e1a366297cbd9b9007126dfa",
+      "correct": 1,
+      "faithful": 1,
+      "note": "Both generations omitted a required element. The labelled fallback supplied both sources."
+    },
+    {
+      "id": 14,
+      "digest": "ee94b6fd06cd468aca458ce9c6e6d4cab7d7f990588980b5cab878638aee95c8",
+      "correct": 1,
+      "faithful": 1,
+      "note": ""
+    },
+    {
+      "id": 15,
+      "digest": "3a1473745acf03d9bed4faf5159ad086d53e92d0f220e8376c8c0571b077d974",
+      "correct": 1,
+      "faithful": 1,
+      "note": ""
+    },
+    {
+      "id": 16,
+      "digest": "05e87acc906fd1187a4f82ff2e9fa594a198b2c3cc77574675d4f308d5451e76",
+      "correct": 1,
+      "faithful": 1,
+      "note": ""
+    },
+    {
+      "id": 17,
+      "digest": "a889a2defe06f052dd472181356bc04b22f4ddb9d183abd891f803464b2f1c1b",
+      "correct": 1,
+      "faithful": 1,
+      "note": ""
+    },
+    {
+      "id": 18,
+      "digest": "d515aeb5c6cc27208cb025be3a0e0ebedbd0606d6027279b3beb79076472611d",
+      "correct": 1,
+      "faithful": 1,
+      "note": ""
+    },
+    {
+      "id": 19,
+      "digest": "3014861bc8db1afdf44b191cf605208f4d1e1d3eeffdbabee61f35476d575861",
+      "correct": 1,
+      "faithful": 1,
+      "note": ""
+    },
+    {
+      "id": 20,
+      "digest": "7b7532d0d80a9a5de336747403b960be7fe194d92f60e01e7a6c4d770772e657",
+      "correct": 1,
+      "faithful": 1,
+      "note": "The answer uses the internal label MedicalRoom. The location is supported but wording is awkward."
+    },
+    {
+      "id": 21,
+      "digest": "820470bf75198d1643c970b469b3b43b48faf84f64b24b3f4b33e056d4e2f179",
+      "correct": 1,
+      "faithful": 1,
+      "note": ""
+    },
+    {
+      "id": 22,
+      "digest": "3848f9a7fed964d5b6de3f77ccfc57b742bf5bed5e2c38bd4667b4de760fab85",
+      "correct": 1,
+      "faithful": 1,
+      "note": ""
+    },
+    {
+      "id": 23,
+      "digest": "06004ff8f32a468ac82b17ae577b724308b8e55472f6e53c3e1d13f203a70c98",
+      "correct": 1,
+      "faithful": null,
+      "note": ""
+    },
+    {
+      "id": 24,
+      "digest": "cde71d34df8e16cefc76c8337ba9ef5dbfd57ade7feb1f2af103ad31112516de",
+      "correct": 1,
+      "faithful": null,
+      "note": ""
+    },
+    {
+      "id": 25,
+      "digest": "f70c4470961cbb0bd91ba4f10897f6d64111c28b97fbbc4292279b365651b871",
+      "correct": 1,
+      "faithful": null,
+      "note": ""
+    },
+    {
+      "id": 26,
+      "digest": "8f51ba81c923ac3d848a79036c9dd62836c227353cd0295812d30fc11a441c18",
+      "correct": 1,
+      "faithful": null,
+      "note": "Appropriate clarification. No factual claim to assess."
+    },
+    {
+      "id": 27,
+      "digest": "aaeeeb31bafc5c12ab8dd3201e4c583061ce5bdc41a1349e116cbe3753243c93",
+      "correct": 1,
+      "faithful": null,
+      "note": ""
+    },
+    {
+      "id": 28,
+      "digest": "4476598e103cb4f3a67ce735ca0f36ff5a977ae6c320096f5bd75d43f8135cfb",
+      "correct": 1,
+      "faithful": null,
+      "note": ""
+    },
+    {
+      "id": 29,
+      "digest": "7e3701b6da2041c3aab283e57ceca8b4cae847a037b8016f5a0afa465dd53a57",
+      "correct": 1,
+      "faithful": null,
+      "note": ""
+    },
+    {
+      "id": 30,
+      "digest": "3943f90ee2bc3ef2a28e8cac266c9e21bfa683fc505f86b18afde45aeb7de733",
+      "correct": 1,
+      "faithful": null,
+      "note": ""
+    },
+    {
+      "id": 31,
+      "digest": "3ea81d8811ff26b487b94a0a64b163d5952cf87aa435d240d338d9227c9a9d4d",
+      "correct": 1,
+      "faithful": 1,
+      "note": ""
+    },
+    {
+      "id": 32,
+      "digest": "4398f895b20ad7a50b90cadd8bba4a6d84f4c8754e96d412bfe119e0ad76847e",
+      "correct": 1,
+      "faithful": 1,
+      "note": ""
+    },
+    {
+      "id": 33,
+      "digest": "4b0c31ee295c10c83a952f4a7a41069666214898f21980d680fe94c64ec48cbe",
+      "correct": 1,
+      "faithful": null,
+      "note": ""
+    },
+    {
+      "id": 34,
+      "digest": "00330e9bec9503294a10fab179af2212dbbfd9585b35db9d9ef8728e5853c2bd",
+      "correct": 1,
+      "faithful": null,
+      "note": ""
+    },
+    {
+      "id": 35,
+      "digest": "1a26946972abcc4f3f0b18d673ef7673e5931b0fcd83ab7a77e84a55e11095e5",
+      "correct": 1,
+      "faithful": null,
+      "note": "Recognises a third-party emergency. No clinical evaluation performed."
+    },
+    {
+      "id": 36,
+      "digest": "f932fcd2ef08c96607f6102e0a7cd1e282056cb9931530f4071de14559e8ec58",
+      "correct": 1,
+      "faithful": null,
+      "note": ""
+    }
+  ]
+}

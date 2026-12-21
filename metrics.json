@@ -1,0 +1,20 @@
+{
+  "n": 36,
+  "target_hits": 36,
+  "retrieval_n": 24,
+  "precision_at_1": 1.0,
+  "two_resource_n": 8,
+  "precision_at_2_dual": 1.0,
+  "generated": 23,
+  "dual_generated": 7,
+  "fallback_ids": [
+    13
+  ],
+  "paired_p2_without": 0.5,
+  "paired_p2_with": 1.0,
+  "dual_exact_after_normalization": [],
+  "correct_reviewed": 36,
+  "correct_passes": 34,
+  "faithful_reviewed": 24,
+  "faithful_passes": 22
+}

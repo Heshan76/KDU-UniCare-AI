@@ -2,7 +2,7 @@ from pathlib import Path
 from time import monotonic
 from html import escape
 import streamlit as st
-from engine import answer
+from engine import answer, Session
 import requests
 
 root=Path(__file__).parent
@@ -47,6 +47,7 @@ with st.container(horizontal_alignment="center",gap="small"):
 h=st.session_state.setdefault('history',[])
 if h and st.button('New chat'):
     h.clear()
+    st.session_state.pop("support_state",None)
     st.rerun()
 st.caption('Unofficial student project · Avoid personal details. For a medical emergency in Sri Lanka, call [1990](https://www.1990.lk/).')
 if not h:
@@ -80,7 +81,7 @@ if q and q.strip():
     start=monotonic()
     try:
         with st.spinner('Checking resources…'):
-            result=answer(q)
+            result=answer(q,state=st.session_state.setdefault("support_state",Session()))
         h.append((q,*result,monotonic()-start))
         st.rerun()
     except requests.RequestException:
