@@ -1,0 +1,210 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix uc: <urn:unicare:> .
+
+uc:AcademicConcern a rdfs:Class ;
+    rdfs:subClassOf uc:StudentConcern .
+
+uc:CampusConcern a rdfs:Class ;
+    rdfs:subClassOf uc:StudentConcern .
+
+uc:CareerConcern a rdfs:Class ;
+    rdfs:subClassOf uc:StudentConcern .
+
+uc:FinancialConcern a rdfs:Class ;
+    rdfs:subClassOf uc:StudentConcern .
+
+uc:GuidanceDocument a rdfs:Class ;
+    rdfs:subClassOf uc:SupportResource .
+
+uc:ReferralService a rdfs:Class ;
+    rdfs:subClassOf uc:SupportResource .
+
+uc:Student a rdfs:Class .
+
+uc:StudentConcern a rdfs:Class .
+
+uc:SupportResource a rdfs:Class .
+
+uc:WellbeingConcern a rdfs:Class ;
+    rdfs:subClassOf uc:StudentConcern .
+
+uc:Activities a uc:CampusConcern ;
+    uc:supportedBy uc:Sports .
+
+uc:Adjustment a uc:WellbeingConcern ;
+    uc:supportedBy uc:Counselling .
+
+uc:Career a uc:CareerConcern ;
+    uc:supportedBy uc:CareerGuidance .
+
+uc:FictionalExamStress a uc:Student ;
+    uc:hasConcern uc:ExamStress .
+
+uc:FictionalHomesickness a uc:Student ;
+    uc:hasConcern uc:Homesickness .
+
+uc:Focus a uc:AcademicConcern ;
+    uc:supportedBy uc:Distractions .
+
+uc:Food a uc:CampusConcern ;
+    uc:supportedBy uc:Dining .
+
+uc:Future a uc:CareerConcern ;
+    uc:recommendsResource uc:CareerGuidance ;
+    uc:supportedBy uc:CareerPlan .
+
+uc:ImmediateDanger a uc:WellbeingConcern ;
+    uc:requiresReferral uc:EmergencyCare .
+
+uc:Injury a uc:WellbeingConcern ;
+    uc:supportedBy uc:MedicalRoom .
+
+uc:Library a uc:CampusConcern ;
+    uc:supportedBy uc:MainLibrary .
+
+uc:Money a uc:FinancialConcern ;
+    uc:recommendsResource uc:Dining ;
+    uc:supportedBy uc:Budget .
+
+uc:Planning a uc:AcademicConcern ;
+    uc:supportedBy uc:Planner .
+
+uc:Revision a uc:AcademicConcern ;
+    uc:supportedBy uc:StudyGuide .
+
+uc:Travel a uc:CampusConcern ;
+    uc:supportedBy uc:Transport .
+
+uc:hasConcern a rdf:Property .
+
+uc:recommendsResource a rdf:Property .
+
+uc:requiresReferral a rdf:Property .
+
+uc:supportedBy a rdf:Property .
+
+uc:Budget a uc:GuidanceDocument ;
+    uc:applicability "General student guidance" ;
+    uc:applicableConcern "Money" ;
+    uc:description "Write down essential expenses for the week, starting with food and travel. Ask student services what support is currently available before relying on any payment." ;
+    uc:location "guidance.md §5" ;
+    uc:source "Original general study guidance" ;
+    uc:title "Budget" .
+
+uc:CareerPlan a uc:GuidanceDocument ;
+    uc:applicability "General student guidance" ;
+    uc:applicableConcern "Future" ;
+    uc:description "Write down two subjects you enjoy and a skill you want to practise. Compare two job descriptions and bring questions about the differences to a careers adviser." ;
+    uc:location "guidance.md §7" ;
+    uc:source "Original general study guidance" ;
+    uc:title "CareerPlan" .
+
+uc:Distractions a uc:GuidanceDocument ;
+    uc:applicability "General student guidance" ;
+    uc:applicableConcern "Focus" ;
+    uc:description "Put your phone out of reach, choose one small task and silence notifications until your next break. Write down distractions to handle later." ;
+    uc:location "guidance.md §6" ;
+    uc:source "Original general study guidance" ;
+    uc:title "Distractions" .
+
+uc:EmergencyCare a uc:ReferralService ;
+    uc:source "https://www.1990.lk/" ;
+    uc:title "1990 Suwa Seriya ambulance" .
+
+uc:ExamGuide a uc:GuidanceDocument ;
+    uc:applicability "General student guidance" ;
+    uc:applicableConcern "ExamStress" ;
+    uc:description "Try a short grounding pause. Notice your surroundings, then work on one task for 25 minutes and take a five-minute break. Take regular breaks and seek professional support if distress persists." ;
+    uc:location "guidance.md §3" ;
+    uc:source "Original general study guidance" ;
+    uc:title "ExamGuide" .
+
+uc:ExamStress a uc:WellbeingConcern ;
+    uc:recommendsResource uc:Counselling ;
+    uc:supportedBy uc:ExamGuide .
+
+uc:Homesickness a uc:WellbeingConcern ;
+    uc:recommendsResource uc:Counselling ;
+    uc:supportedBy uc:SettlingIn .
+
+uc:MainLibrary a uc:GuidanceDocument ;
+    uc:applicability "KDU students" ;
+    uc:applicableConcern "Library" ;
+    uc:description "KDU Main Library lists Monday to Friday 08:00–18:00, Saturday 09:00–15:00 and Sunday closed. Other branches differ." ;
+    uc:location "library.md §1" ;
+    uc:source "https://library.kdu.ac.lk/administrative_library_staff.php" ;
+    uc:title "MainLibrary" .
+
+uc:MedicalRoom a uc:ReferralService ;
+    uc:applicability "KDU students" ;
+    uc:applicableConcern "Injury" ;
+    uc:description "KDU lists an on-campus medical room for first aid, information and referrals." ;
+    uc:location "facilities.md §5" ;
+    uc:source "https://kdu.ac.lk/facilities-for-students/" ;
+    uc:title "MedicalRoom" .
+
+uc:Planner a uc:GuidanceDocument ;
+    uc:applicability "General student guidance" ;
+    uc:applicableConcern "Planning" ;
+    uc:description "List deadlines, estimate each task and reserve a short block today for the most urgent one. Leave room for breaks and delays." ;
+    uc:location "guidance.md §1" ;
+    uc:source "Original general study guidance" ;
+    uc:title "Planner" .
+
+uc:SettlingIn a uc:GuidanceDocument ;
+    uc:applicability "General student guidance" ;
+    uc:applicableConcern "Homesickness" ;
+    uc:description "Feeling far from home can make university difficult. Try a regular call home and invite one classmate to study together. If loneliness continues, consider speaking with a counsellor." ;
+    uc:location "guidance.md §4" ;
+    uc:source "Original general study guidance" ;
+    uc:title "SettlingIn" .
+
+uc:Sports a uc:GuidanceDocument ;
+    uc:applicability "KDU students" ;
+    uc:applicableConcern "Activities" ;
+    uc:description "KDU lists facilities for soccer, cricket and rugby, with coaching for students." ;
+    uc:location "facilities.md §6" ;
+    uc:source "https://kdu.ac.lk/facilities-for-students/" ;
+    uc:title "Sports" .
+
+uc:StudyGuide a uc:GuidanceDocument ;
+    uc:applicability "General student guidance" ;
+    uc:applicableConcern "Revision" ;
+    uc:description "Choose one weak topic. Answer a practice question without notes, check your answer and revisit errors tomorrow. Ask a lecturer about persistent gaps." ;
+    uc:location "guidance.md §2" ;
+    uc:source "Original general study guidance" ;
+    uc:title "StudyGuide" .
+
+uc:Transport a uc:GuidanceDocument ;
+    uc:applicability "KDU students" ;
+    uc:applicableConcern "Travel" ;
+    uc:description "Ask the KDU MTO office for transport routes, schedules and fares." ;
+    uc:location "facilities.md §4" ;
+    uc:source "https://kdu.ac.lk/facilities-for-students/" ;
+    uc:title "Transport" .
+
+uc:CareerGuidance a uc:ReferralService ;
+    uc:applicability "KDU students" ;
+    uc:applicableConcern "Career" ;
+    uc:description "KDU Careers Guidance helps students explore career choices and final-year students seek their first job." ;
+    uc:location "facilities.md §2" ;
+    uc:source "https://kdu.ac.lk/facilities-for-students/" ;
+    uc:title "CareerGuidance" .
+
+uc:Dining a uc:GuidanceDocument ;
+    uc:applicability "Student cadets only for Cadet Mess" ;
+    uc:applicableConcern "Food" ;
+    uc:description "KDU lists the cafeteria and honour shop as low-cost food options. The Cadet Mess serves student cadets." ;
+    uc:location "facilities.md §3" ;
+    uc:source "https://kdu.ac.lk/facilities-for-students/" ;
+    uc:title "Dining" .
+
+uc:Counselling a uc:ReferralService ;
+    uc:applicability "KDU students" ;
+    uc:applicableConcern "Adjustment" ;
+    uc:description "KDU lists trained counsellors for study, relationship and adjustment concerns. Consult Student Services for current arrangements at your campus." ;
+    uc:location "facilities.md §1" ;
+    uc:source "https://kdu.ac.lk/facilities-for-students/" ;
+    uc:title "Counselling" .
+

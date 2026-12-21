@@ -1,0 +1,10 @@
+.venv/
+*.local.txt
+*.log
+__pycache__/
+.streamlit/secrets.toml
+
+assessment.jsonl
+.env
+.env.*
+*.pyc
