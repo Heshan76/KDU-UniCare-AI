@@ -1,0 +1,67 @@
+#MainMenu,[data-testid=stToolbarActions],[data-testid=stAppDeployButton],.stDeployButton{display:none!important}
+.stApp,header[data-testid=stHeader],[data-testid=stBottom]>div{background:#f8faf8!important;color:#192d23}
+.stMainBlockContainer,[data-testid=stMainBlockContainer]{padding-top:5rem!important;max-width:860px;padding-bottom:6rem}
+[data-testid=stVerticalBlock]{gap:.8rem}
+[data-testid=stSidebar]{background:#edf3ee;border-right:1px solid #d8e2dc}
+[data-testid=stSidebarUserContent]{padding:1rem 1.1rem}
+[data-testid=stSidebarHeader]{min-height:3.5rem;padding:.5rem .7rem}
+[data-testid=stSidebar] [data-testid=stVerticalBlock]{gap:.24rem}
+.brand{display:flex;align-items:center;gap:12px;padding:2px 0 14px}
+.brand b{font-size:21px;letter-spacing:-.6px}
+.brand small,.status small{display:block;color:#415b4b;font-size:12px}
+.status{font-size:13px;font-weight:600;border-block:1px solid #d9e4db;padding:13px 0}
+.status small{margin:5px 0 0 16px;font-weight:400}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.navlabel{font-size:11px;font-weight:650;letter-spacing:1px;color:#506357;margin:0;padding:16px 0 8px;line-height:18px}
+[data-testid=stSidebar] button[kind]{background:transparent;color:#203529;border:0;justify-content:flex-start;min-height:34px;padding:5px 10px}
+[data-testid=stSidebar] button[kind=primary],[data-testid=stSidebar] button[kind]:hover{background:#d9e6db}
+[data-testid=stSidebar] button[kind] p,[data-testid=stSidebar] summary p{font-size:14px}
+[data-testid=stSidebar] button[kind] span{color:#43694f}
+.info,.credit{font-size:12.5px;line-height:1.52;color:#354f40}
+.info.box{background:#e2ede5;padding:10px;border:1px solid #d5e2d8;border-radius:9px}
+.credit{padding-top:12px;border-top:1px solid #d5e2d8;margin:12px 0 16px;text-align:center;font-size:11.5px}
+[data-testid=stSidebar] details{border:none;background:transparent}
+[data-testid=stSidebar] summary{padding:6px}
+.notice,.meta{text-align:center;color:#506457;font-size:12px;line-height:1.5}
+.hero{display:flex;align-items:center;justify-content:space-between;border-radius:21px;padding:4% 4.5%;background:linear-gradient(102deg,#416f51 0%,#4d805c 38%,#acc8b2 73%,#ecf3ed);box-shadow:0 10px 22px #1e483416;color:white;overflow:hidden}
+.hero img{width:44%;height:auto}
+.hero .hello{font-size:13px;font-weight:550;display:flex;align-items:center;gap:7px}
+.hero .big{font-size:clamp(32px,3.45vw,49px);line-height:1.06;font-weight:720;letter-spacing:-1.8px;margin:15px 0}
+.hero .intro{font-size:14px;max-width:300px;line-height:1.45}
+.starters{font-weight:620;font-size:18px;margin-top:10px;letter-spacing:-.4px}
+[class*="st-key-starter"] button{background:#fff;border:1px solid #dce6df;border-radius:13px;text-align:left;justify-content:flex-start;min-height:88px;padding:13px;gap:13px;box-shadow:0 2px 4px #29473306}
+[class*="st-key-starter"] button:hover{border-color:#629675;background:#fbfefb;box-shadow:0 4px 10px #28563810}
+[class*="st-key-starter"] button p{font-size:12.5px;line-height:1.4;color:#476052}
+[class*="st-key-starter"] button strong{font-size:14px;color:#192f23}
+[class*="st-key-starter"] button [data-testid=stIconMaterial]{background:#e8f3ed;color:#397257;border-radius:10px;padding:10px;font-size:23px}
+.st-key-starter1 button [data-testid=stIconMaterial]{background:#f3edfc;color:#8758b4}
+.st-key-starter2 button [data-testid=stIconMaterial]{background:#eef7e9;color:#497650}
+.st-key-starter3 button [data-testid=stIconMaterial]{background:#eaf2fd;color:#456fa5}
+[data-testid=stChatInput]{background:white;border:1px solid #ceded3;border-radius:17px;box-shadow:0 4px 16px #1737230a;padding:9px}
+[data-testid=stChatInput] textarea{background:white}
+[data-testid=stChatInputSubmitButton]{background:#477b57!important;color:white!important;border-radius:10px}
+[data-testid=stChatMessage]{background:white;border:1px solid #dce7df;border-radius:18px;padding:1rem}
+.ask{background:#D9FDD3;margin-left:auto;width:fit-content;max-width:85%;padding:12px 18px;border-radius:18px 18px 4px 18px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){.hero img{width:33%}.hero .big{font-size:29px}.hero .intro{font-size:12px}.hero{background:linear-gradient(105deg,#416f51 48%,#dbeadb)}.stMainBlockContainer{padding-inline:1rem}.hero .hello{font-size:11px}}
+
+[data-testid=stMain]{scroll-padding-top:5rem}
+[data-testid=stSidebarContent]{scroll-padding-top:3.5rem}
+[data-testid=stMain] h1{line-height:1.22;padding-top:.25rem;scroll-margin-top:1rem}
+[data-testid=stSidebar] button[kind=primary]{color:#183d29!important;background:#cedfd2!important;box-shadow:inset 3px 0 #457a55}
+
+[data-testid="stSidebar"] :is(.st-key-navsection0,.st-key-navsection2){
+  padding:14px 0 8px!important;min-height:42px!important;box-sizing:border-box;flex-shrink:0;
+}
+[data-testid="stSidebar"] :is(.st-key-navsection0,.st-key-navsection2) p{
+  margin:0!important;font-size:12px!important;font-weight:650;letter-spacing:1px;line-height:20px!important;color:#405c4b;
+}
+[data-testid="stSidebar"] [class*="st-key-nav"] button{
+  margin:0!important;justify-content:flex-start!important;padding-left:14px!important;
+}
+
+.hero.active-chat{padding:16px 4%;gap:12px}
+.hero.active-chat img{width:30%;max-height:118px}
+.hero.active-chat .big{font-size:clamp(22px,2.5vw,30px);margin:6px 0;letter-spacing:-.7px}
+.hero.active-chat .big br{display:none}
+.hero.active-chat .intro{max-width:410px;font-size:13px}
+.hero.active-chat{background:linear-gradient(105deg,#416f51,#4d805c 56%,#e7f1e9)}

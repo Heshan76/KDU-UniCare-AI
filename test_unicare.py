@@ -17,13 +17,13 @@ class UniCareTests(unittest.TestCase):
     def test_chat(self):
         t=AppTest.from_file('app.py').run(timeout=90)
         self.assertEqual(len(t.sidebar.expander),2)
-        self.assertEqual(len(t.button),3)
+        self.assertEqual(len(t.main.button),4)
         t.chat_input[0].set_value('I miss home and have three assignments due this week').run(timeout=120)
         self.assertFalse(t.exception)
         refs=t.session_state['history'][0][2]
         self.assertTrue({'SettlingIn','Counselling','Planner'}.issubset({x[0] for x in refs}),refs)
         self.assertTrue(t.main.expander)
-        t.button[0].click().run(timeout=30)
+        t.button(key='new_chat').click().run(timeout=30)
         self.assertFalse(t.session_state['history'])
     def test_graph(self):
         for c,r in [('ExamStress','Counselling'),('Homesickness','Counselling'),('Money','Dining'),('Future','CareerGuidance')]:
