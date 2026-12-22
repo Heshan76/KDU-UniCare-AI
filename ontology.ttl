@@ -79,6 +79,9 @@ uc:Planning a uc:AcademicConcern ;
 uc:Revision a uc:AcademicConcern ;
     uc:supportedBy uc:StudyGuide .
 
+uc:Sleep a uc:WellbeingConcern ;
+    uc:supportedBy uc:SleepGuide .
+
 uc:Travel a uc:CampusConcern ;
     uc:supportedBy uc:Transport .
 
@@ -181,6 +184,14 @@ uc:SettlingIn a uc:GuidanceDocument ;
     uc:location "guidance.md §4" ;
     uc:source "Original general study guidance" ;
     uc:title "SettlingIn" .
+
+uc:SleepGuide a uc:GuidanceDocument ;
+    uc:applicability "KDU students" ;
+    uc:applicableConcern "Sleep" ;
+    uc:description "Before bed, try writing down worries or talking them through with someone you trust. This can help clear your mind before sleep." ;
+    uc:location "sleep.md §1" ;
+    uc:source "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-fall-asleep-faster-and-sleep-better/" ;
+    uc:title "SleepGuide" .
 
 uc:Sports a uc:GuidanceDocument ;
     uc:applicability "KDU students" ;

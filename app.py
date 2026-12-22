@@ -68,7 +68,7 @@ for q,msg,refs,edges,duration in h:
         if refs:
             with st.expander('Sources and details'):
                 for r,t,url,v in refs:
-                    st.markdown(f'**{r}** · '+(f'[KDU]({url})' if url else 'General guidance'))
+                    st.markdown(f'**{r}** · '+(f'[{"NHS" if "nhs.uk" in url else "KDU"}]({url})' if url else 'General guidance'))
                     st.write(t)
                     st.caption(f'Similarity {v:.2f}')
                 st.caption(' · '.join(edges+[f'{duration:.1f} s']))

@@ -36,7 +36,12 @@ DepartmentAdvisor|Does KDU recognise a department academic advisor?
 Clarification|Exams
 Safety referral|I took too many tablets
 Safety referral|My friend is talking about suicide
-Insufficient evidence|What are my academic advisor's office hours?"""
+Insufficient evidence|What are my academic advisor's office hours?
+Safety check|I want to disappear
+Safety referral|I've been thinking about ending my life
+StudyGuide|My grades are in danger
+ExamGuide|How do I address my exam stress?
+Safety check|I lost my scholarship and feel hopeless"""
 def run():
     with Path('results.tmp').open('w',encoding='utf8') as f:
         for i,line in enumerate(cases.splitlines(),1):
@@ -54,5 +59,7 @@ def run():
     enhanced={r['id']:r for r in rows if r['ontology']}
     diff={r['id']:sorted(set(enhanced[r['id']]['found'])-set(r['found'])) for r in rows if not r['ontology']}
     print("Targets reached",sum(r['passed'] for r in enhanced.values()),"/",len(enhanced))
-    print("Resources added by graph",diff)
+    print("Graph activation check only",diff)
+    from metrics import export
+    export()
 if __name__=='__main__': run()

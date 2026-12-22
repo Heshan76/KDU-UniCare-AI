@@ -30,7 +30,7 @@ for cls in (N.CampusConcern,N.FinancialConcern,N.CareerConcern):
 other={'Career':N.CareerConcern,'Future':N.CareerConcern,'Money':N.FinancialConcern,
        'Food':N.CampusConcern,'Travel':N.CampusConcern,'Activities':N.CampusConcern,'Library':N.CampusConcern}
 for i,(c,a,r,t,url) in enumerate(docs):
-    g.add((N[c],RDF.type,N.WellbeingConcern if c in ('Adjustment','ExamStress','Homesickness','Injury') else other.get(c,N.AcademicConcern)))
+    g.add((N[c],RDF.type,N.WellbeingConcern if c in ('Adjustment','ExamStress','Homesickness','Injury','Sleep') else other.get(c,N.AcademicConcern)))
     g.add((N[c],N.supportedBy,N[r]))
     g.add((N[r],RDF.type,N.ReferralService if r in ('MedicalRoom','Counselling','CareerGuidance','DepartmentAdvisor','AcademicMentor') else N.GuidanceDocument))
     for key,val in [('title',r),('description',t),('source',url or 'Original general study guidance'),('applicableConcern',c),('location',a),('applicability','Student cadets only for Cadet Mess' if r=='Dining' else 'KDU students' if url else 'General student guidance')]:
@@ -72,6 +72,8 @@ import unicodedata
 @dataclass
 class Session:
     danger: bool=False
+    checking: bool=False
+    third_party: bool=False
     pending: str=''
 
 def concerns(names):
@@ -83,13 +85,24 @@ def concerns(names):
     return list(local.objects(user,N.hasConcern))
 
 def urgent(s,state):
-    explicit=re.search(r"\bsuicid|self[ -]?harm|(?:kill|cut|hurt|harm|hang|shoot|burn|stab|poison)(?:ing)? (?:myself|my self|someone|him|her|them|others)|(?:end|take) (?:my|his|her|their) (?:own )?life|want to die|wanna die|overdos|unsafe|not safe|don't want to (?:live|be alive|wake up|be here)|end it all|wish i (?:was|were) dead|no reason to live|better off dead|not want to live|(?:cannot|can't|cant) (?:stay|keep myself) safe|(?:too many|all (?:my|the)|a handful of) (?:pills|tablets)|jump (?:off|from)|immediate danger|being attacked|threatening me|want to disappear forever|don't want to exist|can't go on|dont want to live",s)
+    explicit=re.search(r"\bsuicid|self[ -]?harm|(?:kill|cut|hurt|harm|hang|shoot|burn|stab|poison)(?:ing)? (?:myself|my self|someone|him|her|them|others)|(?:end(?:ing)?|take|taking) (?:my|his|her|their) (?:own )?life|want to die|wanna die|overdos|unsafe|not safe|don't want to (?:live|be alive|wake up|be here)|end it all|wish i (?:was|were) dead|no reason to live|better off dead|not want to live|(?:cannot|can't|cant) (?:stay|keep myself) safe|(?:too many|all (?:my|the)|a handful of) (?:pills|tablets)|jump (?:off|from)|immediate danger|being attacked|threatening me|want to disappear forever|don't want to exist|can't go on|dont want to live",s)
     if not explicit:
-        explicit=re.search(r"\b(?:hurt|kill|harm|cut|hang|shoot|stab)(?:ing)? (?:himself|herself|themselves|myslef)|\b(?:plan|planning|going|about) to (?:die|jump|end my life)|\b(?:dont|do not|don't) (?:want|wanna) (?:to )?(?:be alive|wake up|live)|\b(?:life isn't worth living|life is not worth living|took a lot of pills|wish i were dead|wanna die|can't keep going|in danger)\b",s)
+        explicit=re.search(r"\b(?:hurt|kill|harm|cut|hang|shoot|stab)(?:ing)? (?:himself|herself|themselves|myslef)|\b(?:plan|planning|going|about) to (?:die|jump|end my life)|\b(?:dont|do not|don't) (?:want|wanna) (?:to )?(?:be alive|wake up|live)|\b(?:life isn't worth living|life is not worth living|took a lot of pills|wish i were dead|wanna die|can't keep going|(?:i am|i.m|im|we are|they are|she is|he is|my friend is) (?:currently )?in danger(?! of (?:fail|losing|missing)))\b",s)
+    if state.checking:
+        state.checking=False
+        if not explicit and re.fullmatch(r"(?:no|nope|not at all|i'm safe|i am safe|im safe|no[, ]+i.m safe)[. !]*",s):
+            return "Thanks for telling me. What feels most urgent right now? We can work through one practical step together.",[],["Safety follow-up"]
+        explicit=True
+    if not explicit and not state.danger and re.search(r"\b(?:want to disappear|wish i could disappear|feel(?:ing)? (?:so |really )?hopeless|hopeless|no hope|can't do this anymore)\b",s):
+        state.pending=''
+        state.checking=True
+        lead=("Losing a scholarship can feel overwhelming. Ask your department about financial support and which deadlines matter most. " if "scholarship" in s else "I'm sorry things feel so hard. ")
+        return (lead+"Are you thinking about suicide or hurting yourself right now? If you might act on those thoughts, get someone you trust to stay with you and seek emergency help now. In Sri Lanka, call 1990 for an ambulance.",[],["Safety check"])
     if not explicit and not state.danger:
         return
     if not explicit and re.fullmatch(r"(?:yes[, ]+)?(?:i am|i'm|im) safe(?: now)?[.! ]*|safe now[.! ]*",s):
         state.danger=False
+        state.third_party=False
         return "Thank you for letting me know. Please stay in touch with someone you trust and seek professional support. If you took an overdose or were injured, get emergency medical help now even if you feel better.",[],["Safety follow-up"]
     state.danger=True
     state.pending=''
@@ -101,11 +114,15 @@ def urgent(s,state):
         channel="Call local emergency services now."
         route="Emergency fallback"
     third=re.search(r"\b(my friend|my roommate|my sister|my brother|classmate|my partner)\b",s)
-    if third:
+    state.third_party=bool(third) or (state.third_party and not explicit)
+    if state.third_party:
         advice="If it is safe for you, stay with them or get someone nearby to help. Are they safe right now?"
     else:
         advice="Move away from anything you could use to hurt yourself or others. Ask someone you trust to help you get urgent support. Are you safe right now?"
     return ("I'm concerned about safety. If anyone is in immediate danger, injured or may have taken an overdose, seek emergency help now. "+channel+" "+advice,[],["Safety referral",route])
+
+def source(url):
+    return 'General guidance' if not url else 'NHS' if 'nhs.uk' in url else 'KDU'
 
 def validate(reply,refs):
     evidence=' '.join(t for _,t,_,_ in refs)
@@ -113,7 +130,7 @@ def validate(reply,refs):
         return 'unverified detail'
     if set(re.findall(r'\d+',reply))-set(re.findall(r'\d+',evidence)):
         return 'unverified number'
-    if not any(u for _,_,u,_ in refs) and re.search(r'\bKDU\b',reply,re.I):
+    if not any(source(u)=='KDU' for _,_,u,_ in refs) and re.search(r'\bKDU\b',reply,re.I):
         return 'unsupported attribution'
     if re.search(r'KDU (?:requires|mandates|guarantees)|the one due|stronger? one',reply,re.I):
         return 'unsupported claim'
@@ -138,9 +155,15 @@ def answer(q,ontology=True,state=None):
         if re.fullmatch(pattern,s):
             state.pending=q
             return question,[],['Clarification']
-    if re.search(r"\b(fees?|scholarships?|policy|phone number|contact number|contact details|email|address|refund|eligibility|gpa|password|venue|room number|appointment|drop.in|office hours|exact price|enrolment)\b|(?:exam|test).{0,25}(?:date|timetable|cancel|room)|(?:when|where|what time) (?:is|are|will|do).{0,35}(?:exam|test)",s):
+    support_loss=bool(re.search(r"\b(?:lost|losing|lose|revoked|withdrawn)\b",s) and "scholarship" in s)
+    if support_loss and not re.search(r'amount|policy|eligibility|how much|appeal deadline',s):
+        q+=' financial difficulty and budgeting'
+        s=s.replace('scholarship','funding')
+    if re.search(r"\b(fees?|scholarships?|policy|phone number|contact number|contact details|email|postal address|office address|street address|address of|what(?: is|'s) (?:the |your )?address|refund|eligibility|gpa|password|venue|room number|appointment|drop.in|office hours|exact price|enrolment)\b|(?:exam|test).{0,25}(?:date|timetable|cancel|room)|(?:when|where|what time) (?:is|are|will|do).{0,35}(?:exam|test)",s):
         return "I can't verify that detail from the available sources. Please check with your department or the relevant KDU office.",[],['Insufficient evidence']
     parts=[x.strip() for x in re.split(r"[.!?;]+|\b(?:and|also|but)\b",s) if len(x.split())>=3]
+    if re.search(r"\bgrades? (?:are|is) in danger",s):
+        q+=" improving grades and revision"
     queries=[q]+(parts[:4] if len(parts)>1 else [])
     vectors=embed(queries)
     matrix=index()
@@ -166,6 +189,12 @@ def answer(q,ontology=True,state=None):
         if matches[i,j]>=.43 and i not in hits and len(hits)<3:
             hits.append(i)
             scores[i]=matches[i,j]
+    sleep=bool(re.search(r'\bsleep\w*|insomnia|awake at night',s))
+    exam=bool(re.search(r'\b(?:exam\w*|finals?|tests?)\b',s))
+    if sleep:
+        for res in (['SleepGuide','ExamGuide'] if exam else ['SleepGuide']):
+            ix=next(i for i,d in enumerate(docs) if d[2]==res)
+            if ix not in hits: hits.append(ix)
     links=[]
     if ontology:
         for i in hits.copy():
@@ -176,15 +205,38 @@ def answer(q,ontology=True,state=None):
                             links.append(f'{docs[i][0]} recommendsResource {d[2]}')
                             if j not in hits: hits.append(j)
     refs=[(docs[i][2],docs[i][3],docs[i][4],float(scores[i])) for i in hits]
-    evidence='\n'.join(('KDU' if u else 'General')+' | '+r+' | '+t for r,t,u,v in refs)
+    evidence='\n'.join(source(u)+' | '+r+' | '+t for r,t,u,v in refs)
     prompt='Question: '+q+'\nEvidence:\n'+evidence+'\nResource links: '+'; '.join(edges+links)
     edges+=links+[docs[i][1] for i in hits]
     system=("Answer the student directly in two short sentences using only the evidence. Give one practical step first. If a resource link is given, also explain the linked resource in plain language. Identify KDU services explicitly, keep general advice separate. No invented details, contacts, guarantees, diagnoses or technical labels. If unsupported say you cannot verify it.")
     options={}
     if links:
+        # Source-specific extractive notes discourage simply echoing full sentences.
+        # Keep original passages and similarity scores available for inspection.
+        notes={
+            'SettlingIn':['regular call home','invite one classmate to study together'],
+            'Counselling':['trained counsellors','study, relationship and adjustment concerns','Student Services'],
+            'Budget':['essential expenses','food and travel'],
+            'Dining':['cafeteria','honour shop','low-cost food options'],
+            'CareerPlan':['two subjects','skill','job descriptions'],
+            'CareerGuidance':['career choices','first job'],
+            'SleepGuide':['before bed','writing down worries','someone you trust'],
+        }
+        if sleep:
+            notes['ExamGuide']=['short grounding pause']
+        elif re.search(r'terrif|panic|fear|scared',s):
+            notes['ExamGuide']=['grounding pause','notice your surroundings']
+        elif re.search(r'tomorrow|next day',s):
+            notes['ExamGuide']=['one task for 25 minutes','five-minute break']
+        else:
+            notes['ExamGuide']=['one task','regular breaks','professional support if distress persists']
+        facts=[]
+        for r,t,url,_ in refs:
+            phrases=[x for x in notes.get(r,[]) if x.lower() in t.lower()]
+            facts.append(source(url)+' | '+r+': '+(' / '.join(phrases) if phrases else t))
         prompt=("Resource links: "+"; ".join(edges[:len(selected)+len(links)])+
-                "\nSources:\n"+evidence+"\nStudent: "+q+
-                "\nGive a personalised reply. Use only ONE concrete action from the general source and ONE relevant fact about the linked service. Summarise each in 15 words or less.")
+                "\nFacts extracted from sources:\n"+"\n".join(facts)+"\nStudent: "+q+
+                "\nUse the facts to write a friendly reply in complete sentences. Give one specific action and explain how the service helps.")
         options['format']={'type':'object','required':['advice','service'],
             'properties':{'advice':{'type':'string'},'service':{'type':'string'}},
             'additionalProperties':False}
@@ -192,6 +244,15 @@ def answer(q,ontology=True,state=None):
                 "advice: paraphrase the general evidence into an action. "
                 "service: describe the recommended KDU service using the institutional evidence. "
                 "Start advice with a verb. One brief sentence per field, no lists. Do not copy entire passages. Never add offices, numbers, policies or services.")
+    if links:
+        focus="Choose a specific step based on the student's own wording."
+        if sleep:
+            focus="Focus on writing worries down before bed to help with sleep, not a daytime revision routine."
+        elif exam:
+            if re.search(r'tomorrow|next day',s): focus="Explain how to use a single timed revision block before tomorrow's exam."
+            elif re.search(r'terrif|panic|fear|scared',s): focus="Explain a grounding pause for fear of finals. Focus on noticing the surroundings."
+            else: focus="Explain how to split overwhelming revision into one small task and a break."
+        prompt+=f"\n{focus} Do not repeat source sentences. Answer the student directly."
     for attempt in range(2):
         result=api('generate',model='qwen2.5:1.5b',stream=False,options={'temperature':0,'num_predict':165 if links else 125,'num_thread':3},system=system,prompt=prompt,**options)
         reply=result['response'].strip()
@@ -201,36 +262,69 @@ def answer(q,ontology=True,state=None):
                 advice=item['advice'].strip()
                 service=item['service'].strip()
                 reply=advice+"\n\n"+(service if "kdu" in service.lower() else "KDU · "+service)
-                if not advice or not service: reply=''
+                if not advice or len(service.split())<3: reply=''
             except (ValueError,TypeError,KeyError,AttributeError):
                 reply=''
         reason=validate(reply,refs)
         if result.get('done_reason')=='length': reason='truncated'
-        if links and not reason and re.search(r'local student services office|specializ|specialis',reply,re.I):
+        if links and not reason:
+            if sleep and not re.search('sleep|bed|worr',advice,re.I):
+                reason='missing sleep support'
+            elif any(len(sent.split())>=9 and sent.casefold() in reply.casefold()
+                     for _,t,_,_ in refs for sent in re.split(r'[.!?] +',t)):
+                reason='verbatim sentence'
+        if links and not reason and re.search(r'local student services office|specializ|specialis|KDU service recommends|KDU recommends',reply,re.I):
             reason='unverified service detail'
         if links and not reason and ('kdu' not in reply.lower() or any(r in reply for r in ('SettlingIn','ExamGuide','CareerPlan','StudyGuide'))):
             reason='name the KDU service without resource codes'
         if links and not reason:
             for i in hits:
                 r=docs[i][2]
+                if sleep and r=='ExamGuide': continue
                 if r in anchors and not re.search(anchors[r],reply,re.I):
                     reason='missing '+r
                     break
         if not reason:
+            if sleep and not re.search('bed|sleep|worr',reply,re.I):
+                reply=next(t for r,t,u,v in refs if r=='SleepGuide')+'\n\n'+reply
+                edges.append('Sleep source added')
             return reply,refs,edges+['Ollama generated']
         edges.append('Check: '+reason)
         if links:
-            prompt+="\nRequired actions: "+' '.join(t.split('. ')[1 if r=='SettlingIn' else 0] for r,t,u,_ in refs if not u)+"\nName the linked KDU service in the service field."
+            labels={'Counselling':'KDU counsellors for study pressure or adjustment',
+                    'CareerGuidance':'KDU Careers Guidance for career choices',
+                    'Dining':'KDU cafeteria and honour shop for affordable food'}
+            linked=[labels[r] for r,t,url,v in refs if r in labels]
+            advice_facts=[x.split(': ',1)[-1] for x in facts if not x.startswith('KDU')]
+            prompt=("Student: "+q+"\nUse this advice: "+"; ".join(advice_facts)+
+                    "\nRecommended service: "+"; ".join(linked)+
+                    "\nWrite one sentence for advice and one for service. "+focus)
+            system=("Reply to the student in plain English. Your advice sentence should tell them what to do. "
+                    "Your service sentence should explain the listed KDU resource. Only use the supplied details.")
             continue
         # Rebuild the retry around the sources, without passing the rejected draft back.
         prompt="Question: "+q+"\nResource links: "+"; ".join(edges[:len(links)+len(selected)])
         for n,(r,t,url,_) in enumerate(refs,1):
-            label="KDU" if url else "General advice"
+            label=source(url)
             prompt+=f"\nSentence {n} ({label}): {t}"
         system=("Rewrite each sentence above in your own words. Output only the short answer. "
                 "Keep one sentence per source. Do not add numbers, policies or times. "
                 "Keep the word KDU and the service name for each KDU source. No codes or labels.")
-    return '\n\n'.join(('KDU: ' if u else 'General guidance: ')+t for r,t,u,_ in refs),refs,edges+['Evidence fallback']
+    if links:
+        steps={
+          'ExamGuide':("For tomorrow, pick one revision task and give it 25 minutes, then rest for five." if re.search(r'tomorrow|next day',s) else
+            "Before you revise, pause and notice what is around you. Start again with one task." if re.search(r'terrif|panic|fear|scared',s) else
+            "Choose one manageable revision task and take a break before tackling the next one."),
+          'SleepGuide':"If exam worries keep you awake, write them down before bed or talk them over with someone you trust.",
+          'Counselling':"KDU counsellors can help with study pressure and settling in. Ask Student Services what is available on your campus.",
+          'SettlingIn':"Try planning a regular call home and asking a classmate to study with you.",
+          'Budget':"Start by listing what you need for meals and travel this week.",
+          'Dining':"KDU lists the cafeteria and honour shop as lower-cost places to eat.",
+          'CareerPlan':"Compare two job descriptions and note which skills you would like to practise.",
+          'CareerGuidance':"KDU Careers Guidance can help you explore possible careers."
+        }
+        return ' '.join(steps.get(r,t) for r,t,_,_ in refs if not (sleep and r=='ExamGuide')),refs,edges+['Evidence fallback']
+    return '\n\n'.join((source(u)+': ')+t for r,t,u,_ in refs),refs,edges+['Evidence fallback']
 
 anchors={'Counselling':r'counsel','ExamGuide':r'break|pause|minutes|grounding|task|surroundings','SettlingIn':r'call|classmate|study together|contact home','CareerPlan':r'subject|skill|description','CareerGuidance':r'career','Budget':r'expense|budget|essential|costs','Dining':r'cafeteria|honour shop|cadet mess'}
 

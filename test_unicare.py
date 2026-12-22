@@ -60,11 +60,43 @@ class IntegrationChecks(unittest.TestCase):
             prompt=mock.call_args.kwargs['prompt']
             self.assertIn('hasConcern',prompt)
             self.assertIn('ExamStress recommendsResource Counselling',prompt)
-            self.assertTrue(all(x[1] in prompt for x in refs))
+            self.assertIn('regular breaks',prompt)
+            self.assertIn('trained counsellors',prompt)
             mock.return_value={'response':'Call 12345678 for a free appointment'}
             msg,_,trace=e.answer('exam pressure')
             self.assertNotIn('12345678',msg)
             self.assertIn('Evidence fallback',trace)
 
+class ReviewRegression(unittest.TestCase):
+    def test_personal_and_academic_danger(self):
+        for s in ("i've been thinking about ending my life","i am in danger","i am thinking of taking my own life"):
+            self.assertIn("1990",e.urgent(s,e.Session())[0])
+        for s in ("my grades are in danger","my project is in danger","i am in danger of failing my exam"):
+            self.assertIsNone(e.urgent(s,e.Session()))
+    def test_ambiguous_distress(self):
+        for s in ("I want to disappear","I lost my scholarship and feel hopeless"):
+            st=e.Session()
+            msg,_,trace=e.answer(s,state=st)
+            self.assertIn("Safety check",trace)
+            self.assertIn("suicide",msg)
+            if 'scholarship' in s: self.assertIn('financial',msg)
+            self.assertIn("Safety referral",e.answer("yes",state=st)[2])
+            st=e.Session()
+            e.answer(s,state=st)
+            self.assertIn("Safety follow-up",e.answer("no",state=st)[2])
+            self.assertFalse(st.danger or st.checking)
+    def test_support_not_refusal(self):
+        with patch.object(e,'index',side_effect=RuntimeError('search started')):
+            for s in ("How do I address my exam stress?","I lost my scholarship and need help","My grades are in danger"):
+                with self.assertRaisesRegex(RuntimeError,'search started'):
+                    e.answer(s)
+        self.assertIn('Insufficient evidence',e.answer('What is the address of the counselling office?')[2])
+        self.assertIn('Insufficient evidence',e.answer('What is the scholarship amount?')[2])
+    def test_sleep_grounding(self):
+        self.assertTrue(any(d[2]=='SleepGuide' and e.source(d[4])=='NHS' for d in e.docs))
+    def test_unverified_numbers(self):
+        self.assertTrue(e.validate('Call 12345 for help',[]))
+
 if __name__=='__main__': unittest.main()
+
 
