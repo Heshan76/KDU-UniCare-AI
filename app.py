@@ -48,20 +48,25 @@ def reset_view_scroll():
 
 def fill(text):
     ss.message=text
-@st.cache_data(ttl=12,show_spinner=False)
 def connection():
     try:
-        r=requests.get('http://127.0.0.1:11434/api/tags',timeout=1)
+        r=requests.get('http://127.0.0.1:11434/api/tags',timeout=(2,5))
         r.raise_for_status()
         models={m['name'] for m in r.json()['models']}
         if 'qwen2.5:1.5b' in models and any(m.startswith('all-minilm:') for m in models):
             return '#489667','Connected to Ollama (qwen2.5:1.5b)'
         return '#aa6722','Ollama connected · check models'
+    except requests.Timeout:
+        return '#aa6722','Ollama slow to respond · retrying'
     except (requests.RequestException,KeyError,ValueError):
         return '#a65038','Ollama unavailable'
-dot,status=connection()
+@st.fragment(run_every=15)
+def show_status():
+    dot,status=connection()
+    html(f'<div class="status"><i class="dot" style="background:{dot}"></i>{status}<small>Ontology-enhanced RAG</small></div>')
 with st.sidebar:
-    html(f'<div class="brand"><img width="62" alt="KDU" src="{asset("kdu.png","png")}"><div><b>UniCare AI</b><small>KDU · Student Support</small></div></div><div class="status"><i class="dot" style="background:{dot}"></i>{status}<small>Ontology-enhanced RAG</small></div>')
+    html(f'<div class="brand"><img width="62" alt="KDU" src="{asset("kdu.png","png")}"><div><b>UniCare AI</b><small>KDU · Student Support</small></div></div>')
+    show_status()
     for i,title in enumerate(nav):
         if i in (0,2):
             with st.container(key=f"navsection{i}"):
